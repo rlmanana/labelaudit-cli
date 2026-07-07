@@ -1,0 +1,14 @@
+[project]
+name = "labelaudit-cli"
+version = "0.1.0"
+description = "Audit classification labels in JSONL files for rare classes and conflicting duplicates."
+authors = [{ name = "Claire Sutton" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+labelaudit = "labelaudit.cli:main"
+
+[tool.setuptools]
+packages = ["labelaudit"]
