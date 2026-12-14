@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from labelaudit.audit import audit_file, audit_records, load_records, parse_record
-from labelaudit.cli import main
+from labelaudit.cli import main, render_text
 
 
 def write_jsonl(path: Path, rows: list[dict]) -> Path:
@@ -89,6 +89,13 @@ class CliTest(unittest.TestCase):
 
     def test_missing_file(self):
         self.assertEqual(main(["/nonexistent/train.jsonl"]), 2)
+
+    def test_text_report_lists_rare_labels(self):
+        records = [parse_record(1, json.dumps({"text": "a", "label": "one"}))]
+        result = audit_records(records, [], min_count=5)
+        text = render_text(result, 5)
+        self.assertIn("rare labels", text)
+        self.assertIn("one", text)
 
 
 if __name__ == "__main__":
